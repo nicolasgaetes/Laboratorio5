@@ -27,13 +27,20 @@ int is_equal_string(void *key1, void *key2) {
  * ========================================= */
 
 Graph* createGraph() {
+    //reservo memoria para el grafo
     Graph* g = malloc(sizeof(Graph));
+    //creo el mapa del grafo
     g->adjacencyMap = map_create(is_equal_string);
+    //retorno el grafo creado
     return g;
 }
 
 void addNode(Graph* g, const char* label) {
     if (!g || !label) return;
+    MapPair* pair = map_search(g->adjacencyMap, (void*)label);
+    if (pair != NULL) return;
+    List* adjList = list_create();
+    map_insert(g->adjacencyMap, strdup(label), adjList);
 
 }
 
